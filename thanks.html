@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Starts the download after 1 second. No JavaScript: the browser stays on this page,
+       because /download/windows returns a file. The link below is the fallback. -->
+  <meta http-equiv="refresh" content="1;url=/download/windows">
+  <title>Your download is starting · FileLister</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0969da">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">FileLister</a>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="container narrow">
+      <h1>Your download is starting</h1>
+      <p class="lead muted">Thanks for trying the FileLister beta! It takes about a minute to install.</p>
+      <p>Download didn't start? <a href="/download/windows">Click here to download FileLister 0.2.0</a></p>
+
+      <ol class="install-steps">
+        <li>
+          <div>
+            <h3>Open the installer</h3>
+            <p>Open <strong>FileLister-0.2.0.msi</strong> from your Downloads folder, or click it in your browser's download list.</p>
+          </div>
+          <!-- PLACEHOLDER: replace with <img src="img/install-1.png" width="800" height="600" alt="..."> -->
+          <div class="shot placeholder small">
+            <strong>Screenshot: the downloaded file</strong>
+            <code>img/install-1.png</code>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Allow it to run</h3>
+            <p>If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. The box below explains why.</p>
+          </div>
+          <!-- PLACEHOLDER: replace with <img src="img/install-2.png" width="800" height="600" alt="..."> -->
+          <div class="shot placeholder small">
+            <strong>Screenshot: SmartScreen "More info → Run anyway"</strong>
+            <code>img/install-2.png</code>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Start FileLister</h3>
+            <p>Follow the installer. You don't need admin rights. Then open FileLister from the Start menu or the desktop shortcut, and drop in a folder.</p>
+          </div>
+          <!-- PLACEHOLDER: replace with <img src="img/install-3.png" width="800" height="600" alt="..."> -->
+          <div class="shot placeholder small">
+            <strong>Screenshot: FileLister start screen</strong>
+            <code>img/install-3.png</code>
+          </div>
+        </li>
+      </ol>
+
+      <div class="note" role="note">
+        <h2>Why does Windows show a warning?</h2>
+        <p>During the beta, the FileLister installer isn't signed yet. Windows SmartScreen warns about new programs it doesn't know yet. Click <strong>More info → Run anyway</strong> to install. You'll only see this once. FileLister doesn't upload your files or send any data.</p>
+      </div>
+
+      <h2>Tell us what you think</h2>
+      <p>Something unclear, missing or broken? Every message helps make FileLister better. You can also use the "Send feedback" button inside the app.</p>
+      <p><a class="btn" href="mailto:feedback@example.com?subject=FileLister%200.2.0%20beta%20feedback">Send feedback</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 FileLister</span>
+      <nav aria-label="Footer">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="mailto:feedback@example.com?subject=FileLister%20feedback">feedback@example.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Netlify / Cloudflare Pages response headers.
+# The Content-Security-Policy makes the "no external requests" rule enforced by the browser:
+# pages may only load files from this site. (The download redirect is a normal navigation,
+# so it is not affected.)
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/version.json
+  Cache-Control: no-cache
