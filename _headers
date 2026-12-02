@@ -8,5 +8,8 @@
   X-Content-Type-Options: nosniff
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
+# Read by the app's update check: always JSON, and cached for at most 5 minutes,
+# so a new release reaches users quickly.
 /version.json
-  Cache-Control: no-cache
+  Content-Type: application/json
+  Cache-Control: max-age=300

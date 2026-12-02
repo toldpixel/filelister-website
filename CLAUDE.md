@@ -28,3 +28,31 @@ No external requests of any kind.
 Changelog 0.1.0: [paste the 0.1.0 section of the app's CHANGELOG.md here]
 
 When done: list what I still need to fill in (placeholders), then commit.
+
+## version.json format
+
+`https://folderscribe.com/version.json` is read by the app's "A new version is available" check.
+It is served as `Content-Type: application/json` with `Cache-Control: max-age=300` (see `_headers`).
+
+```json
+{
+  "latest": "0.1.0",
+  "releaseDate": "2026-11-27",
+  "downloadUrl": "https://folderscribe.com/download/windows",
+  "notesUrl": "https://folderscribe.com/changelog.html",
+  "critical": false
+}
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `latest` | string | yes | Newest released version, `X.Y.Z`, the same as `<version>` in the app's `pom.xml`. |
+| `releaseDate` | string | yes | Release date of `latest`, `YYYY-MM-DD`. |
+| `downloadUrl` | string | yes | Where the "Download" button in the app leads. |
+| `notesUrl` | string | yes | The changelog page, for "What's new". |
+| `critical` | boolean | yes | `true` only for an important fix (e.g. data loss or security): the app urges the update more clearly. Normally `false`. |
+| `sha256` | string | optional for now | SHA-256 hash of the installer (.msi), 64 hex characters, so the app can check the download. |
+
+Rules:
+- The app must ignore fields it doesn't know, so new fields can be added without breaking older versions.
+- Update this file at every release, together with the download rule in `_redirects` and `changelog.html`.
