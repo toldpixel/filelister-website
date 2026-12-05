@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Addresses without ".html": Cloudflare Pages redirects /page.html to /page, and Search Console wants the final address. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://folderscribe.com/</loc>
@@ -18,6 +19,14 @@
   </url>
   <url>
     <loc>https://folderscribe.com/changelog</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://folderscribe.com/impressum</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://folderscribe.com/datenschutz</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
