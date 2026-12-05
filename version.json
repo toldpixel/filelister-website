@@ -1,7 +1,8 @@
 {
-  "latest": "0.1.0",
-  "releaseDate": "2026-11-27",
+  "latest": "0.2.0",
+  "releaseDate": "2026-12-05",
   "downloadUrl": "https://folderscribe.com/download/windows",
   "notesUrl": "https://folderscribe.com/changelog.html",
-  "critical": false
+  "critical": false,
+  "sha256": "132fa4dabea8df6f11a2b59b1c1182ff86355a7b5692f6a8bc002aba039058a8"
 }

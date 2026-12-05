@@ -56,3 +56,23 @@ It is served as `Content-Type: application/json` with `Cache-Control: max-age=30
 Rules:
 - The app must ignore fields it doesn't know, so new fields can be added without breaking older versions.
 - Update this file at every release, together with the download rule in `_redirects` and `changelog.html`.
+## Release checklist (every new version)
+
+The installer is published as a GitHub release in the public repository `toldpixel/folderscribe-releases`
+(no code there, only releases). For version X.Y.Z:
+
+1. In the app: "release vX.Y.Z", then `.\build-installer.ps1` → `Folderscribe-X.Y.Z.msi`; note its size and SHA-256.
+2. Create the release `vX.Y.Z` in `folderscribe-releases` and upload the `.msi` with exactly that file name.
+3. Website, in this order, then push (Cloudflare deploys right away):
+   - `_redirects`: version and file name in the download rule
+   - `version.json`: `latest`, `releaseDate`, `sha256`
+   - `changelog.html`: the new section on top, copied from the app's CHANGELOG.md
+   - version line and size in `index.html` and `de/index.html`; version and file name in `thanks.html` and `de/danke.html`
+4. Check: https://folderscribe.com/download/windows downloads the new file.
+
+Never push the website before step 2: the download link and the app's update message would point to a missing file.
+
+## Languages
+
+English pages in the root, German pages in `de/` (`de/index.html`, `de/danke.html`). Every change to the
+English pages needs the same change in German. Impressum and Datenschutz exist only in German; the changelog only in English.

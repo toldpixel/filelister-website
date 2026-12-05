@@ -23,8 +23,50 @@
       <h1>Changelog</h1>
       <p class="muted">What changed in each version of Folderscribe, newest first.</p>
 
-      <!-- PLACEHOLDER: add the 0.2.0 section here when it is released
-           (copy it from the app's CHANGELOG.md). -->
+      <!-- RELEASE: add each new version on top, copied from the app's CHANGELOG.md. -->
+
+      <h2 id="v0.2.0">0.2.0 <span class="release-date">5 December 2026</span></h2>
+      <h3>Added</h3>
+      <ul>
+        <li>Double-click a file (or press Enter) to open it. Right-click a file for "Open", "Show in folder" and "Copy path".</li>
+        <li>In the Excel file, click a "Full path" cell to open the file, or a "Folder" cell to open its folder.</li>
+        <li>"Show folders as rows": adds a row for every folder to the list and the Excel file, with how many files it holds and their total size, including subfolders. Handy for documenting an archive or planning access rights.</li>
+        <li>The Excel file has a new "Size" column with easy-to-read sizes like "3.3 MB". The "Size (bytes)" column is still there, so you can add up and sort sizes in Excel.</li>
+        <li>"Refresh" button: lists the same folder again to pick up new, changed or deleted files. Your search and sort order stay as they are.</li>
+        <li>Type or paste a folder path on the start screen, including network folders like \\server\share\Projects and mapped drives like Z:\Archive. If the path is wrong or the network can't be reached, a clear message says what to check.</li>
+        <li>Folder tree next to the list: click a folder to see only its files, with or without its subfolders. Each folder shows how many files it holds, and search works inside the selected folder. "Save as Excel" saves exactly what you see, and the button tells you how many files that is. The tree can be hidden or made wider, and Folderscribe remembers your choice.</li>
+        <li>Files appear in the list right away while a big or network folder is still being read, with a live count. You can already search while it runs. "Stop scanning" (or Esc) keeps everything found so far.</li>
+        <li>"Print…" and "Save as PDF": a preview shows exactly the pages you'll get, with the column titles repeated on every page and page numbers at the bottom. Like Excel, it contains what you see: the selected folder, your search and the sort order.</li>
+        <li>"Group by folder": shows the list like a table of contents. Each folder is a heading with how many files it holds and their size, and its files are listed below it. Sorting by a column sorts the files inside each folder. Printouts, PDFs and Excel files look the same way. Folderscribe remembers the choice.</li>
+        <li>"Highlight…": make important files stand out. Files changed in the last few days get a green background, files larger than a size you choose get an orange one, and chosen file types (e.g. PDF) get blue text. A small legend above the list shows which rules are on. Excel, PDF and printouts show the same colors, and Folderscribe remembers the rules.</li>
+        <li>Choose your own highlight colors: click a rule's color in the "Highlight" window and pick one of 7 background colors or 6 text colors. All of them stay easy to read on screen, in Excel and on paper.</li>
+        <li>Color labels: right-click a file and choose Label → Important, In progress, To check, Done, Info or Archive. Select several files (Ctrl or Shift + click) to label them all at once. Labels stay on the file after Refresh and the next time you open Folderscribe. A "Label" column shows them, and Excel, PDF and printouts show them too.</li>
+        <li>Each color label also has an icon (for example a warning sign for "Important" and a ticked box for "Done"). Labels can be told apart on a black-and-white printout too, and by people who don't see colors well. In Excel, the "Label" column shows a matching symbol ("☑ Done").</li>
+        <li>Print preview: change the title and add a note (e.g. "Status for the audit") to the printout or PDF. The pages update as you type. From page 2 on, each page shows the title and folder at the top, so loose pages can still be told apart.</li>
+        <li>"Customize": choose which columns to show and in which order, including a new "Full path" column. You can also drag a column title to move it. Excel, PDF and printouts use the same columns, and Folderscribe remembers them. Save your favorite setup as a template (for example "Archive overview") and bring it back with one click.</li>
+        <li>PDF files have clickable links, like the Excel file: click a file name or full path to open the file, or a folder to open the folder. Printed, they look like normal text.</li>
+        <li>Windows installer: Folderscribe installs like any other program, with a Start menu entry and a desktop shortcut. No admin rights and no separate Java needed; uninstall it under Settings → Apps.</li>
+        <li>"Send feedback" button on every screen: one click opens a new email to us, with your Folderscribe version already filled in. The same window shows which version you have.</li>
+        <li>Folderscribe tells you when a new version is available: a slim message at the top of the window with "What's new" and "Download". Close it with ✕ and it stays away until the next version. Important updates are shown in yellow. Folderscribe checks once a day by reading a small file from folderscribe.com; nothing about you or your files is sent.</li>
+        <li>After an update, a message says "Updated to version X" once, with a link to what's new.</li>
+        <li>"About Folderscribe" (the ⓘ button at the top): shows your version, lets you check for updates right away, switch the daily check off, and send feedback.</li>
+        <li>Folderscribe speaks German and English. It follows the language of Windows, and you can choose the other one under ⓘ → Language. Numbers, dates, Excel and PDF files follow the chosen language too (e.g. "3,3 MB" and "Seite 2 von 7" in German).</li>
+        <li>Folderscribe has its own icon (a white list on blue) in the title bar, the taskbar, the Start menu and on the desktop shortcut, instead of Java's coffee cup.</li>
+        <li>The start screen shows your last 5 folders under "Recent folders". One click lists a folder again; ✕ takes it off the list.</li>
+        <li>If something unexpected goes wrong, Folderscribe says so in plain words and saves the details in a log file. "Send to support" opens an email and the log folder, so you can attach the file. You also find "Open log folder" under ⓘ. Log files can contain file and folder names and stay on your computer unless you send them.</li>
+      </ul>
+      <h3>Changed</h3>
+      <ul>
+        <li>FileLister is now called Folderscribe. Your color labels come along automatically; other settings (last folder, columns, templates, highlight rules) start fresh once.</li>
+        <li>"Show folders as rows" is now in the new "Customize" panel.</li>
+      </ul>
+      <h3>Fixed</h3>
+      <ul>
+        <li>"Show in folder" now also works for files with very long paths (260 characters or more): it opens their folder.</li>
+        <li>In the Excel file, very long paths no longer get links that don't open anything. The full path is still there as text, and Folderscribe tells you how many rows aren't clickable.</li>
+        <li>If a list is too long for Excel, Folderscribe now says so before you pick a file name, and suggests selecting a folder or searching to make it shorter.</li>
+        <li>Clearer messages when a folder can't be read, an Excel file can't be saved or the print preview can't be prepared: they say what to do, without technical error text. The details go into the log file.</li>
+      </ul>
 
       <h2 id="v0.1.0">0.1.0 <span class="release-date">27 November 2026</span></h2>
       <h3>Added</h3>

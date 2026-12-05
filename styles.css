@@ -78,6 +78,12 @@ p { margin: 0 0 1em; }
 .site-nav a { color: var(--muted); text-decoration: none; }
 .site-nav a:hover { color: var(--text); }
 @media (max-width: 640px) { .site-nav { display: none; } }
+.site-nav { margin-left: auto; }
+.lang-switch {
+  font-size: .9rem; font-weight: 600; text-decoration: none;
+  padding: .3rem .7rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text);
+}
+.lang-switch:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Sections ---------- */
 section { padding: 5rem 0; }
