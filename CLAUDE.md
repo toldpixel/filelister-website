@@ -67,7 +67,7 @@ The installer is published as a GitHub release of this public repository, `toldp
    - `_redirects`: version and file name in the download rule
    - `version.json`: `latest`, `releaseDate`, `sha256`
    - `changelog.html`: the new section on top, copied from the app's CHANGELOG.md
-   - version line and size in `index.html` and `de/index.html`; version and file name in `thanks.html` and `de/danke.html`
+   - version line and size in `index.html` and `de/index.html`; version in `thanks.html` and `de/danke.html` (link text and feedback subject)
 4. Check: https://folderscribe.com/download/windows downloads the new file.
 
 Never push the website before step 2: the download link and the app's update message would point to a missing file.
