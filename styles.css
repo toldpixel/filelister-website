@@ -1,4 +1,4 @@
-/* FileLister website: one shared stylesheet.
+/* Folderscribe website: one shared stylesheet.
    Calm, lots of white space, one accent color (Primer blue, like the app's AtlantaFX theme).
    No web fonts and no external files: everything the page needs is on this server. */
 
@@ -163,20 +163,6 @@ section.soft { background: var(--bg-soft); border-top: 1px solid var(--border); 
 .card p { color: var(--muted); margin: 0; font-size: 1rem; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .cards, .cards.two { grid-template-columns: 1fr; } }
-
-.coming-soon {
-  margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center;
-  padding: 1.1rem 1.5rem; border: 1px dashed var(--border); border-radius: var(--radius);
-  color: var(--muted); background: var(--bg);
-}
-.coming-soon .icon { color: var(--muted); }
-.coming-soon p { margin: 0; font-size: 1rem; }
-.coming-soon strong { color: var(--text); }
-.tag {
-  display: inline-block; font-size: .75rem; font-weight: 600; margin-left: .4rem;
-  padding: .1rem .5rem; border-radius: 999px; background: #eff2f5; color: var(--muted);
-  vertical-align: middle;
-}
 
 /* ---------- FAQ ---------- */
 .faq details {

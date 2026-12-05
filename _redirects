@@ -1,4 +1,5 @@
 # Netlify / Cloudflare Pages redirects.
 # The download button opens thanks.html, which sends the browser to /download/windows.
-# Update the version in this rule at every release (the installer name contains it).
-/download/windows  https://github.com/<OWNER>/filelister/releases/download/v0.2.0/FileLister-0.2.0.msi  302
+# RELEASE: update the version in this rule at every release (the installer name contains it).
+# The GitHub repository must be public, or the download fails for visitors.
+/download/windows  https://github.com/toldpixel/filelister/releases/download/v0.2.0/Folderscribe-0.2.0.msi  302

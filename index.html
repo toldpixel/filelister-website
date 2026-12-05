@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FileLister: a list of all your files, ready for Excel</title>
-  <meta name="description" content="FileLister lists every file in a folder (with size, type and date) and saves the list as an Excel file in seconds. Free for Windows. Your files never leave your computer.">
+  <title>Folderscribe: a list of all your files, ready to print or open in Excel</title>
+  <meta name="description" content="Folderscribe lists every file in a folder (with size, type and date) and saves the list as Excel or PDF, or prints it, in seconds. Free for Windows, in English and German. Your files never leave your computer.">
   <meta name="theme-color" content="#0969da">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -14,7 +14,7 @@
 
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">FileLister</a>
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28">Folderscribe</a>
       <nav class="site-nav" aria-label="Main">
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
@@ -29,26 +29,21 @@
     <section class="hero">
       <div class="container">
         <div>
-          <span class="badge">Free private beta</span>
-          <h1>A list of all your files. Ready for Excel in seconds.</h1>
-          <p class="lead">Drop a folder onto FileLister and see every file in it, with size, type and date. One click saves the list as an Excel file.</p>
+          <span class="badge">Free beta</span>
+          <h1>A list of all your files. Ready to print or open in Excel in seconds.</h1>
+          <p class="lead">Drop a folder onto Folderscribe and see every file in it, with size, type and date. Save the list as Excel or PDF, or print it.</p>
           <!-- The button opens thanks.html, which starts the download from /download/windows. -->
           <a class="btn" href="thanks.html">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Download for Windows (free)
           </a>
-          <p class="download-info">Version 0.2.0 · Windows 10 and 11 · ~85 MB</p>
+          <!-- RELEASE: version and size change with every release (also in thanks.html, _redirects, version.json) -->
+          <p class="download-info">Version 0.2.0 · Windows 10 and 11 · ~70 MB · English and German</p>
         </div>
 
         <figure class="shot">
-          <!-- PLACEHOLDER: replace this div with
-               <img src="img/screenshot-main.png" width="1600" height="1000"
-                    alt="FileLister showing a folder tree on the left and a list of files with size, type and date"> -->
-          <div class="placeholder">
-            <strong>Screenshot: main window</strong>
-            <span>Folder tree on the left, file list on the right</span>
-            <code>img/screenshot-main.png · 1600 × 1000</code>
-          </div>
+          <img src="img/screenshot-main.png" width="1600" height="1000"
+               alt="Folderscribe showing a folder tree on the left and a list of files with name, folder, type, size and last-changed date">
         </figure>
       </div>
     </section>
@@ -63,15 +58,15 @@
         <ol class="steps">
           <li>
             <h3>Drop a folder</h3>
-            <p>Drag any folder onto the window, choose it, or paste a path, including network drives.</p>
+            <p>Drag any folder onto the window, choose it, or paste a path, including network drives. Your recent folders are one click away.</p>
           </li>
           <li>
             <h3>See every file</h3>
-            <p>All files appear in one list with name, folder, type, size and last-changed date. Search and sort as you like.</p>
+            <p>All files appear in one list with name, folder, type, size and last-changed date. Search, sort and pick a folder in the tree.</p>
           </li>
           <li>
             <h3>Save as Excel or print</h3>
-            <p>One click saves exactly what you see as an Excel file. Printing and PDF are coming soon.</p>
+            <p>Save exactly what you see as an Excel or PDF file, or print it, with a preview of every page.</p>
           </li>
         </ol>
       </div>
@@ -81,7 +76,7 @@
     <section id="features">
       <div class="container">
         <div class="section-intro">
-          <h2>What FileLister does</h2>
+          <h2>What Folderscribe does</h2>
           <p>Everything in this list works in the current beta.</p>
         </div>
         <div class="cards">
@@ -101,6 +96,21 @@
             <p>Click a path in the Excel file to open the file or its folder. Sizes and dates are real numbers.</p>
           </article>
           <article class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <h3>Print and PDF</h3>
+            <p>A preview shows every page. Add a title and a note; page numbers and the folder path are on every page.</p>
+          </article>
+          <article class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <h3>Group by folder</h3>
+            <p>Each folder becomes a heading with its files below, like a table of contents. On screen and on paper.</p>
+          </article>
+          <article class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <h3>Labels and highlights</h3>
+            <p>Mark files as "To check" or "Done", and let recent or large files stand out. The colors appear in Excel and PDF too.</p>
+          </article>
+          <article class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
             <h3>Network drives</h3>
             <p>Works with shared folders like <code>\\server\share</code> and mapped drives like <code>Z:\</code>.</p>
@@ -113,12 +123,8 @@
           <article class="card">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <h3>Files never leave your computer</h3>
-            <p>FileLister works offline. Nothing is uploaded, and there's no account.</p>
+            <p>Folderscribe reads names, sizes and dates on your computer. Nothing is uploaded, and there's no account.</p>
           </article>
-        </div>
-        <div class="coming-soon">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-          <p><strong>Print and PDF</strong><span class="tag">Coming soon</span><br>Print the list or save it as a PDF, with a preview of every page.</p>
         </div>
       </div>
     </section>
@@ -160,19 +166,27 @@
         <div class="faq">
           <details>
             <summary>Is it free?</summary>
-            <p>Yes. FileLister is free to download and use. There's no trial period and no account.</p>
+            <p>Yes. Folderscribe is free to download and use. There's no trial period and no account.</p>
           </details>
           <details>
             <summary>Does it send my files anywhere?</summary>
-            <p>No. FileLister only reads file names, sizes and dates on your computer, and it doesn't upload anything. The Excel file is saved where you choose.</p>
+            <p>No. Folderscribe reads file names, sizes and dates on your computer and doesn't upload anything. Once a day it reads a small file from folderscribe.com to see whether there's a new version; nothing about you or your files is sent, and you can switch this off under ⓘ in the app. If something goes wrong, details are saved in a log file on your computer; it only reaches us if you send it.</p>
+          </details>
+          <details>
+            <summary>Is Folderscribe available in German?</summary>
+            <p>Yes. Folderscribe follows the language of Windows: German on a German Windows, English everywhere else. You can choose the other language under ⓘ in the app. Excel and PDF files use the same language. (Folderscribe gibt es auch auf Deutsch.)</p>
           </details>
           <details>
             <summary>Is it Windows only?</summary>
-            <p>For now, yes: Windows 10 and 11. A Mac version is planned. <a href="mailto:feedback@example.com?subject=FileLister%20for%20Mac&amp;body=Please%20email%20me%20when%20the%20Mac%20version%20is%20ready.">Email me when it's ready</a></p>
+            <p>For now, yes: Windows 10 and 11. A Mac version is planned. <a href="mailto:support@folderscribe.com?subject=Folderscribe%20for%20Mac&amp;body=Please%20email%20me%20when%20the%20Mac%20version%20is%20ready.">Email me when it's ready</a></p>
           </details>
           <details>
             <summary>What does the Windows warning mean?</summary>
             <p>During the beta, the installer isn't signed yet. Windows doesn't know it yet, so it shows a blue "Windows protected your PC" window. Click <strong>More info</strong>, then <strong>Run anyway</strong>. You'll only see this once. A signed installer is planned for the public release.</p>
+          </details>
+          <details>
+            <summary>How do I get updates?</summary>
+            <p>When a new version is out, a slim message at the top of the window says so, with a link to what's new and the download. Install the new version over the old one; your labels and settings stay.</p>
           </details>
         </div>
       </div>
@@ -183,12 +197,12 @@
   <!-- 6. Footer -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 FileLister</span>
+      <span>© 2026 Folderscribe</span>
       <nav aria-label="Footer">
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
         <a href="changelog.html">Changelog</a>
-        <a href="mailto:feedback@example.com?subject=FileLister%20feedback">feedback@example.com</a>
+        <a href="mailto:support@folderscribe.com?subject=Folderscribe%20feedback">support@folderscribe.com</a>
       </nav>
     </div>
   </footer>
