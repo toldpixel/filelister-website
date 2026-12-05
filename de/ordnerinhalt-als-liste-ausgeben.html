@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordnerinhalt als Liste ausgeben: 5 Wege für Windows</title>
+  <meta name="description" content="Ordnerinhalt als Liste ausgeben: So erstellen Sie unter Windows eine Liste aller Dateien eines Ordners – per Explorer, CMD, PowerShell, Excel oder Folderscribe. Mit Befehlen, Vergleich und FAQ.">
+  <link rel="canonical" href="https://folderscribe.com/de/ordnerinhalt-als-liste-ausgeben">
+  <meta name="theme-color" content="#0969da">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Ordnerinhalt als Liste ausgeben: 5 Wege für Windows">
+  <meta property="og:description" content="Liste aller Dateien eines Ordners erstellen – mit Explorer, CMD, PowerShell, Excel oder Folderscribe. Mit Befehlen und Vergleich.">
+  <meta property="og:url" content="https://folderscribe.com/de/ordnerinhalt-als-liste-ausgeben">
+  <meta property="og:image" content="https://folderscribe.com/img/ordnerinhalt-als-liste-folderscribe.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <!-- Strukturierte Daten für Suchmaschinen und KI-Suche (werden nicht ausgeführt). Muss zum sichtbaren Text passen. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://folderscribe.com/de/ordnerinhalt-als-liste-ausgeben#artikel",
+        "headline": "Ordnerinhalt als Liste ausgeben: 5 Wege unter Windows",
+        "description": "So erstellen Sie unter Windows eine Liste aller Dateien eines Ordners – per Explorer, Eingabeaufforderung, PowerShell, Excel Power Query oder Folderscribe.",
+        "inLanguage": "de",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "image": [
+          "https://folderscribe.com/img/ordnerinhalt-als-liste-folderscribe.png",
+          "https://folderscribe.com/img/ordnerliste-als-pdf.png"
+        ],
+        "author": { "@type": "Person", "name": "Jean Pierre Tshimanga", "url": "https://folderscribe.com/impressum" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Folderscribe",
+          "url": "https://folderscribe.com/",
+          "logo": { "@type": "ImageObject", "url": "https://folderscribe.com/img/folderscribe-icon-256.png" }
+        },
+        "mainEntityOfPage": "https://folderscribe.com/de/ordnerinhalt-als-liste-ausgeben"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Wie gebe ich den Ordnerinhalt mit allen Unterordnern als Liste aus?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In der Eingabeaufforderung mit dir /s /b > liste.txt. Das listet alle Dateien und Ordner mit vollständigem Pfad. Nur Dateien, ohne Ordner: dir /s /b /a-d > liste.txt. In PowerShell gibt Get-ChildItem -Recurse -File alle Dateien aller Unterordner aus." }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie bekomme ich nur die Dateinamen ohne Pfad?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Mit dir /b ohne /s erhalten Sie nur die Namen der Dateien im aktuellen Ordner. In PowerShell wählen Sie mit Select-Object Name nur die Spalte Name aus." }
+          },
+          {
+            "@type": "Question",
+            "name": "Warum sind Umlaute in der Textdatei falsch dargestellt?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Die Eingabeaufforderung schreibt standardmäßig in einer alten Zeichenkodierung. Geben Sie vor dem dir-Befehl chcp 65001 ein, dann wird die Datei in UTF-8 geschrieben und Umlaute erscheinen richtig." }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich den Inhalt eines Netzlaufwerks als Liste ausgeben?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja. Geben Sie den Netzwerkpfad direkt an, zum Beispiel dir /s /b \"\\\\server\\freigabe\\Projekte\" > liste.txt, oder verwenden Sie den Laufwerksbuchstaben eines verbundenen Laufwerks. PowerShell, Excel Power Query und Folderscribe funktionieren ebenfalls mit Netzwerkpfaden." }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie drucke ich eine Liste des Ordnerinhalts?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sie können eine mit dir erstellte Textdatei im Editor drucken oder eine CSV-Datei in Excel drucken. Übersichtlicher geht es mit Folderscribe: Dort gibt es eine Druckvorschau mit Spaltenüberschriften, Seitenzahlen und auf Wunsch einer Gliederung nach Ordnern, und die Liste lässt sich auch als PDF speichern." }
+          },
+          {
+            "@type": "Question",
+            "name": "Geht das auch auf dem Mac?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ja, im Terminal mit ls > ~/Desktop/liste.txt für den aktuellen Ordner oder find . -type f > ~/Desktop/liste.txt für alle Unterordner. Folderscribe gibt es derzeit nur für Windows; eine Mac-Version ist geplant." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./"><img src="../favicon.svg" alt="" width="28" height="28">Folderscribe</a>
+      <a class="lang-switch" href="./">Startseite</a>
+    </div>
+  </header>
+
+  <main id="main" class="page article">
+    <div class="container narrow">
+      <p class="muted breadcrumb"><a href="./">Folderscribe</a> › Anleitungen</p>
+      <h1>Ordnerinhalt als Liste ausgeben: 5 Wege unter Windows</h1>
+      <p class="muted byline">Von Jean Pierre Tshimanga · Aktualisiert am <time datetime="2026-12-05">5. Dezember 2026</time> · Lesezeit etwa 6 Minuten</p>
+
+      <div class="answer" role="note">
+        <h2>Kurz gesagt</h2>
+        <p>Am schnellsten geben Sie den Inhalt eines Ordners mit dem Befehl <code>dir /b &gt; liste.txt</code> in der Eingabeaufforderung als Liste aus. Mit allen Unterordnern lautet er <code>dir /s /b &gt; liste.txt</code>. Brauchen Sie zusätzlich Größe und Änderungsdatum, eine Tabelle für Excel oder einen sauberen Ausdruck, nutzen Sie PowerShell, Excel Power Query oder ein Programm wie Folderscribe.</p>
+      </div>
+
+      <nav class="toc" aria-label="Inhalt">
+        <p><strong>Inhalt</strong></p>
+        <ol>
+          <li><a href="#explorer">Explorer: „Als Pfad kopieren“</a></li>
+          <li><a href="#cmd">Eingabeaufforderung mit dir</a></li>
+          <li><a href="#powershell">PowerShell mit Größe und Datum</a></li>
+          <li><a href="#excel">Excel Power Query „Aus Ordner“</a></li>
+          <li><a href="#folderscribe">Folderscribe: Liste als Excel, PDF oder Ausdruck</a></li>
+          <li><a href="#vergleich">Vergleich: Welche Methode passt?</a></li>
+          <li><a href="#faq">Häufige Fragen</a></li>
+        </ol>
+      </nav>
+
+      <p>Eine Liste aller Dateien in einem Ordner braucht man öfter, als man denkt: für die Übergabe eines Projekts, für eine Inventur des Archivs, vor dem Umzug auf ein neues Netzlaufwerk oder als Nachweis, welche Unterlagen zu einem bestimmten Stand vorhanden waren. Windows hat dafür keinen eigenen Knopf. Es gibt aber mehrere Wege, den Ordnerinhalt als Liste auszugeben – von einem einzigen Befehl bis zur fertigen Excel-Tabelle. Hier sind die fünf gängigsten, mit ihren Vor- und Nachteilen.</p>
+
+      <h2 id="explorer">1. Explorer: „Als Pfad kopieren“</h2>
+      <p>Für eine kleine Liste ohne weitere Programme reicht der Windows-Explorer:</p>
+      <ol>
+        <li>Öffnen Sie den Ordner im Explorer.</li>
+        <li>Markieren Sie alle Dateien mit <kbd>Strg</kbd> + <kbd>A</kbd>.</li>
+        <li>Unter Windows 11: Rechtsklick › <strong>Als Pfad kopieren</strong> (oder <kbd>Strg</kbd> + <kbd>Umschalt</kbd> + <kbd>C</kbd>). Unter Windows 10: <kbd>Umschalt</kbd> gedrückt halten, Rechtsklick › <strong>Als Pfad kopieren</strong>.</li>
+        <li>Fügen Sie die Liste in Excel, Word oder den Editor ein.</li>
+      </ol>
+      <p><strong>Gut für:</strong> ein paar Dateien, schnell zwischendurch. <strong>Grenzen:</strong> Jeder Pfad steht in Anführungszeichen, Unterordner werden nicht durchsucht, und Größe oder Datum fehlen.</p>
+
+      <h2 id="cmd">2. Eingabeaufforderung (CMD) mit dir</h2>
+      <p>Der Klassiker unter den Methoden, um einen Ordnerinhalt als Liste auszugeben, ist der Befehl <code>dir</code>. So geht es:</p>
+      <ol>
+        <li>Öffnen Sie den Ordner im Explorer, klicken Sie in die Adresszeile, tippen Sie <code>cmd</code> und drücken Sie <kbd>Enter</kbd>. Die Eingabeaufforderung öffnet sich direkt in diesem Ordner.</li>
+        <li>Geben Sie einen dieser Befehle ein:</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Befehl</th><th>Ergebnis</th></tr></thead>
+          <tbody>
+            <tr><td><code>dir /b &gt; liste.txt</code></td><td>Dateien und Ordner dieses Ordners, nur die Namen</td></tr>
+            <tr><td><code>dir /b /a-d &gt; liste.txt</code></td><td>nur Dateien, ohne Ordner</td></tr>
+            <tr><td><code>dir /s /b &gt; liste.txt</code></td><td>alles, auch in allen Unterordnern, mit vollständigem Pfad</td></tr>
+            <tr><td><code>dir /s /b /a-d &gt; liste.txt</code></td><td>alle Dateien aller Unterordner, ohne Ordner</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die Datei <code>liste.txt</code> liegt danach im selben Ordner und lässt sich im Editor öffnen. Sie taucht übrigens selbst in der Liste auf. Wer das nicht möchte, speichert sie woanders, etwa mit <code>dir /b &gt; C:\Temp\liste.txt</code> (der Ordner <code>C:\Temp</code> muss existieren).</p>
+      <p><strong>Tipp bei Umlauten:</strong> Erscheinen „ä“, „ö“ oder „ü“ falsch, geben Sie vorher <code>chcp 65001</code> ein. Dann schreibt die Eingabeaufforderung die Datei in UTF-8.</p>
+      <p><strong>Gut für:</strong> reine Namenslisten, auch sehr große Ordner. <strong>Grenzen:</strong> Mit <code>/b</code> fehlen Größe und Datum; ohne <code>/b</code> sind sie zwar dabei, aber als Fließtext, der sich in Excel schlecht weiterverarbeiten lässt.</p>
+
+      <h2 id="powershell">3. PowerShell: Liste mit Größe und Datum als CSV</h2>
+      <p>Soll die Liste Spalten wie Dateiname, Ordner, Größe und Änderungsdatum haben, ist PowerShell die bessere Wahl. Öffnen Sie PowerShell (Startmenü › „PowerShell“) und passen Sie den Pfad an:</p>
+      <pre><code>$desktop = [Environment]::GetFolderPath("Desktop")
+Get-ChildItem -Path "C:\Projekte" -Recurse -File |
+  Select-Object Name, DirectoryName, Extension, Length, LastWriteTime |
+  Export-Csv -Path "$desktop\dateiliste.csv" -NoTypeInformation -Encoding UTF8 -Delimiter ";"</code></pre>
+      <p>Die Datei <code>dateiliste.csv</code> landet auf dem Desktop und öffnet sich per Doppelklick in Excel – dank des Semikolons auch in einem deutschen Excel sauber in Spalten. Die Spalte <code>Length</code> enthält die Größe in Byte. Ohne <code>-Recurse</code> werden nur die Dateien des Ordners selbst aufgelistet. Wenn Sie PowerShell 7 statt des vorinstallierten Windows PowerShell nutzen, schreiben Sie <code>-Encoding utf8BOM</code>, damit Excel Umlaute richtig anzeigt.</p>
+      <p><strong>Gut für:</strong> Listen mit Details, wiederholbare Abläufe. <strong>Grenzen:</strong> Man muss den Befehl anpassen und Größen in Byte selbst umrechnen.</p>
+
+      <h2 id="excel">4. Excel Power Query: „Aus Ordner“</h2>
+      <p>Excel kann einen Ordnerinhalt selbst einlesen, und zwar über Power Query (Excel 2016, 2019, 2021 und Microsoft 365):</p>
+      <ol>
+        <li>Wählen Sie <strong>Daten</strong> › <strong>Daten abrufen</strong> › <strong>Aus Datei</strong> › <strong>Aus Ordner</strong>.</li>
+        <li>Wählen Sie den Ordner aus und klicken Sie auf <strong>Laden</strong>.</li>
+        <li>Excel erstellt eine Tabelle mit Spalten wie <em>Name</em>, <em>Extension</em>, <em>Date modified</em> und <em>Folder Path</em> – Unterordner sind automatisch enthalten.</li>
+      </ol>
+      <p>Der Vorteil: Über <strong>Daten</strong> › <strong>Alle aktualisieren</strong> liest Excel den Ordner später erneut ein. Der Nachteil: Die Dateigröße steckt in der Spalte <em>Attributes</em> und muss erst im Power-Query-Editor ausgeklappt werden, eine Spalte <em>Content</em> mit Binärdaten stört, und der Pfad zum Ordner lässt sich nicht so einfach ändern. Für Excel-Profis ein guter Weg, für viele andere eher mühsam.</p>
+
+      <h2 id="folderscribe">5. Folderscribe: Ordnerinhalt als Excel, PDF oder Ausdruck</h2>
+      <p><a href="./">Folderscribe</a> ist ein kostenloses Windows-Programm, das genau diese Aufgabe übernimmt – ohne Befehle und ohne Umwege. Ziehen Sie einen Ordner ins Fenster oder wählen Sie ihn aus, auch von Netzlaufwerken wie <code>\\server\freigabe</code>.</p>
+      <figure class="shot article-shot">
+        <img src="../img/ordner-hineinziehen.png" width="960" height="600" loading="lazy"
+             alt="Startbildschirm von Folderscribe: Ordner hierher ziehen oder Ordner auswählen">
+        <figcaption>Schritt 1: Ordner ins Fenster ziehen, auswählen oder Pfad einfügen.</figcaption>
+      </figure>
+      <p>Sofort erscheint jede Datei in einer Tabelle mit Name, Ordner, Typ, Größe (lesbar, etwa „3,3 MB“) und Änderungsdatum. Links zeigt eine Ordnerstruktur, wie viele Dateien in jedem Ordner liegen; ein Klick zeigt nur diesen Teil. Sie können suchen, nach jeder Spalte sortieren und wichtige Dateien farbig markieren.</p>
+      <figure class="shot article-shot">
+        <img src="../img/ordnerinhalt-als-liste-folderscribe.png" width="1600" height="1000" loading="lazy"
+             alt="Ordnerinhalt als Liste in Folderscribe: Tabelle mit Name, Ordner, Typ, Markierung, Größe und Änderungsdatum, links die Ordnerstruktur">
+        <figcaption>Schritt 2: Alle Dateien des Ordners als Liste, mit Größe und Datum.</figcaption>
+      </figure>
+      <p>Mit <strong>Nach Ordnern gruppieren</strong> wird die Liste zu einem Inhaltsverzeichnis: Jeder Ordner ist eine Überschrift mit Anzahl und Gesamtgröße seiner Dateien.</p>
+      <figure class="shot article-shot">
+        <img src="../img/ordnerinhalt-nach-ordnern-gruppiert.png" width="1600" height="1000" loading="lazy"
+             alt="Folderscribe mit der Ansicht Nach Ordnern gruppieren: Ordner als Überschriften, darunter ihre Dateien">
+        <figcaption>Die Liste nach Ordnern gruppiert – wie ein Inhaltsverzeichnis.</figcaption>
+      </figure>
+      <p>Zum Schluss speichern Sie genau das, was Sie sehen: als <strong>Excel-Datei</strong> mit anklickbaren Links zu jeder Datei und echten Zahlen für Größe und Datum, als <strong>PDF</strong> oder direkt als <strong>Ausdruck</strong> mit Vorschau, Titel, Notiz und Seitenzahlen.</p>
+      <figure class="shot article-shot pdf-shot">
+        <img src="../img/ordnerliste-als-pdf.png" width="909" height="1286" loading="lazy"
+             alt="PDF einer Ordnerliste aus Folderscribe: Ordner als Überschriften, Dateien mit Typ, Markierung, Größe und Änderungsdatum">
+        <figcaption>Schritt 3: Der Ordnerinhalt als PDF – fertig zum Drucken oder Weitergeben.</figcaption>
+      </figure>
+      <p><strong>Gut für:</strong> alle, die regelmäßig Listen für Kollegen, Kunden oder die Ablage brauchen. <strong>Grenzen:</strong> nur für Windows 10 und 11; Folderscribe ist derzeit eine kostenlose Beta. Ihre Dateien verlassen dabei nicht Ihren Computer.</p>
+
+      <h2 id="vergleich">Vergleich: Welche Methode passt?</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Methode</th><th>Unterordner</th><th>Größe und Datum</th><th>Als Excel-Tabelle</th><th>Drucken / PDF</th><th>Aufwand</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Explorer „Als Pfad kopieren“</td><td>nein</td><td>nein</td><td>nur einfügen</td><td>nein</td><td>gering</td></tr>
+            <tr><td>CMD <code>dir</code></td><td>ja (<code>/s</code>)</td><td>nur als Text</td><td>nein</td><td>über den Editor</td><td>gering</td></tr>
+            <tr><td>PowerShell</td><td>ja</td><td>ja</td><td>ja (CSV)</td><td>über Excel</td><td>mittel</td></tr>
+            <tr><td>Excel Power Query</td><td>ja</td><td>teilweise</td><td>ja</td><td>über Excel</td><td>mittel bis hoch</td></tr>
+            <tr><td>Folderscribe</td><td>ja</td><td>ja</td><td>ja, mit Links</td><td>ja, mit Vorschau</td><td>gering</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Für eine schnelle Namensliste reicht <code>dir</code>. Wer Details in Excel braucht und keine Scheu vor der Befehlszeile hat, nimmt PowerShell. Wer die Liste weitergeben, drucken oder regelmäßig erstellen will, spart mit Folderscribe die meiste Zeit.</p>
+
+      <h2 id="faq">Häufige Fragen</h2>
+
+      <h3>Wie gebe ich den Ordnerinhalt mit allen Unterordnern als Liste aus?</h3>
+      <p>In der Eingabeaufforderung mit <code>dir /s /b &gt; liste.txt</code>. Das listet alle Dateien und Ordner mit vollständigem Pfad. Nur Dateien, ohne Ordner: <code>dir /s /b /a-d &gt; liste.txt</code>. In PowerShell gibt <code>Get-ChildItem -Recurse -File</code> alle Dateien aller Unterordner aus.</p>
+
+      <h3>Wie bekomme ich nur die Dateinamen ohne Pfad?</h3>
+      <p>Mit <code>dir /b</code> ohne <code>/s</code> erhalten Sie nur die Namen der Dateien im aktuellen Ordner. In PowerShell wählen Sie mit <code>Select-Object Name</code> nur die Spalte Name aus.</p>
+
+      <h3>Warum sind Umlaute in der Textdatei falsch dargestellt?</h3>
+      <p>Die Eingabeaufforderung schreibt standardmäßig in einer alten Zeichenkodierung. Geben Sie vor dem dir-Befehl <code>chcp 65001</code> ein, dann wird die Datei in UTF-8 geschrieben und Umlaute erscheinen richtig.</p>
+
+      <h3>Kann ich den Inhalt eines Netzlaufwerks als Liste ausgeben?</h3>
+      <p>Ja. Geben Sie den Netzwerkpfad direkt an, zum Beispiel <code>dir /s /b "\\server\freigabe\Projekte" &gt; liste.txt</code>, oder verwenden Sie den Laufwerksbuchstaben eines verbundenen Laufwerks. PowerShell, Excel Power Query und Folderscribe funktionieren ebenfalls mit Netzwerkpfaden.</p>
+
+      <h3>Wie drucke ich eine Liste des Ordnerinhalts?</h3>
+      <p>Sie können eine mit dir erstellte Textdatei im Editor drucken oder eine CSV-Datei in Excel drucken. Übersichtlicher geht es mit Folderscribe: Dort gibt es eine Druckvorschau mit Spaltenüberschriften, Seitenzahlen und auf Wunsch einer Gliederung nach Ordnern, und die Liste lässt sich auch als PDF speichern.</p>
+
+      <h3>Geht das auch auf dem Mac?</h3>
+      <p>Ja, im Terminal mit <code>ls &gt; ~/Desktop/liste.txt</code> für den aktuellen Ordner oder <code>find . -type f &gt; ~/Desktop/liste.txt</code> für alle Unterordner. Folderscribe gibt es derzeit nur für Windows; eine Mac-Version ist geplant.</p>
+
+      <h2>Fazit</h2>
+      <p>Den Ordnerinhalt als Liste auszugeben, ist unter Windows mit Bordmitteln möglich: <code>dir</code> für schnelle Namenslisten, PowerShell für Tabellen mit Details, Power Query für Excel-Kenner. Sobald die Liste übersichtlich, druckbar oder für andere bestimmt sein soll, ist ein Werkzeug wie Folderscribe der bequemere Weg: Ordner hineinziehen, prüfen, als Excel oder PDF speichern.</p>
+
+      <div class="cta">
+        <h2>Folderscribe kostenlos ausprobieren</h2>
+        <p>Für Windows 10 und 11, auf Deutsch und Englisch. Ihre Dateien bleiben auf Ihrem Computer.</p>
+        <a class="btn" href="danke.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Für Windows herunterladen (kostenlos)
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Folderscribe</span>
+      <nav aria-label="Fußzeile">
+        <a href="../impressum.html">Impressum</a>
+        <a href="../datenschutz.html">Datenschutz</a>
+        <a href="../changelog.html" hreflang="en">Neuerungen (Englisch)</a>
+        <a href="mailto:support@folderscribe.com?subject=Folderscribe%20Feedback">support@folderscribe.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

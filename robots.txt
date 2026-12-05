@@ -1,0 +1,5 @@
+# All search engines and AI search crawlers (e.g. Googlebot, Bingbot, OAI-SearchBot, GPTBot) are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://folderscribe.com/sitemap.xml
