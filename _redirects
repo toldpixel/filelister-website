@@ -1,5 +1,5 @@
 # Netlify / Cloudflare Pages redirects.
 # The download button opens thanks.html, which sends the browser to /download/windows.
 # RELEASE: update the version in this rule at every release (the installer name contains it).
-# The installer lives in the public repository toldpixel/folderscribe-releases (no code, only releases).
-/download/windows  https://github.com/toldpixel/folderscribe-releases/releases/download/v0.2.0/Folderscribe-0.2.0.msi  302
+# The installer is a release asset of this (public) repository: github.com/toldpixel/filelister-website/releases
+/download/windows  https://github.com/toldpixel/filelister-website/releases/download/v0.2.0/Folderscribe-0.2.0.msi  302

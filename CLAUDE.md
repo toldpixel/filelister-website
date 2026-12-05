@@ -58,11 +58,11 @@ Rules:
 - Update this file at every release, together with the download rule in `_redirects` and `changelog.html`.
 ## Release checklist (every new version)
 
-The installer is published as a GitHub release in the public repository `toldpixel/folderscribe-releases`
-(no code there, only releases). For version X.Y.Z:
+The installer is published as a GitHub release of this public repository, `toldpixel/filelister-website`
+(Releases page; the website files themselves are not affected). For version X.Y.Z:
 
 1. In the app: "release vX.Y.Z", then `.\build-installer.ps1` → `Folderscribe-X.Y.Z.msi`; note its size and SHA-256.
-2. Create the release `vX.Y.Z` in `folderscribe-releases` and upload the `.msi` with exactly that file name.
+2. Create the release `vX.Y.Z` in `filelister-website` and upload the `.msi` with exactly that file name.
 3. Website, in this order, then push (Cloudflare deploys right away):
    - `_redirects`: version and file name in the download rule
    - `version.json`: `latest`, `releaseDate`, `sha256`
